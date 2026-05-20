@@ -3,15 +3,9 @@ import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// ...existing code...
-
 let devServer: ChildProcess | null = null;
 
 async function globalSetup() {
-  // ...existing code...
-
-  // ...existing code...
-
   // Build and start the production server for tests
   console.log("Building Next.js app...");
   await new Promise((resolve, reject) => {
