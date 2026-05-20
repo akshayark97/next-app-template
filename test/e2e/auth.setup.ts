@@ -16,7 +16,7 @@ setup("authenticate", async ({ page }) => {
   // if (!stackProjectId || !stackPublishableKey) {
   if (!stackProjectId) {
     throw new Error(
-      "Stack credentials not found. Please set NEXT_PUBLIC_STACK_PROJECT_ID and NEXT_PUBLIC_STACK_PUBLISHABLE_CLIENT_KEY in your .env.test.local file",
+      "Stack credentials not found. Please set NEXT_PUBLIC_STACK_PROJECT_ID in your .env.test.local file",
     );
   }
 
