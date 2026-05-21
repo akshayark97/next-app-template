@@ -1,9 +1,9 @@
 import { eq, isNull } from "drizzle-orm";
 import { type NextRequest, NextResponse } from "next/server";
-import summarizeArticle from "@/ai/summarize";
 import redis from "@/cache";
 import db from "@/db";
 import { articles } from "@/db/schema";
+import { summarizeArticle } from "@/ai/summarize";
 
 export async function GET(req: NextRequest) {
   if (

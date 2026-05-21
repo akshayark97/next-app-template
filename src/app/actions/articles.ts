@@ -8,6 +8,7 @@ import db from "@/db/index";
 import { articles } from "@/db/schema";
 import { ensureUserExists } from "@/db/sync-user";
 import { stackServerApp } from "@/stack/server";
+import { summarizeArticle } from "@/ai/summarize";
 
 export type CreateArticleInput = {
   title: string;
@@ -34,7 +35,7 @@ export async function createArticle(data: CreateArticleInput) {
   console.log("✨ createArticle called:", data);
 
   /** uncomment where you got openai api key from vercel */
-  // const summary  = await summarizeArticle(data.title || "", data.content || "");
+  const summary  = await summarizeArticle(data.title || "", data.content || "");
   const response = await db
     .insert(articles)
     .values({
@@ -44,7 +45,7 @@ export async function createArticle(data: CreateArticleInput) {
       published: true,
       authorId: user.id,
       imageUrl: data.imageUrl ?? undefined,
-      // summary,
+      summary,
     })
     .returning({ id: articles.id });
 
@@ -69,14 +70,14 @@ export async function updateArticle(id: string, data: UpdateArticleInput) {
   console.log("📝 updateArticle called:", { id, ...data });
 
   /** uncomment where you got openai api key from vercel */
-  // const summary = await summarizeArticle(data.title || "", data.content || "");
+  const summary = await summarizeArticle(data.title || "", data.content || "");
   const _response = await db
     .update(articles)
     .set({
       title: data.title,
       content: data.content,
       imageUrl: data.imageUrl ?? undefined,
-      // summary: summary ?? undefined,
+      summary: summary ?? undefined,
     })
     .where(eq(articles.id, +id));
 

@@ -1,6 +1,5 @@
 import type { CurrentUser } from "@stackframe/stack";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import summarizeArticle from "@/ai/summarize";
 import {
   createArticle,
   deleteArticle,
@@ -11,6 +10,7 @@ import * as authz from "@/db/authz";
 import db from "@/db/index";
 import { articles } from "@/db/schema";
 import { stackServerApp } from "@/stack/server";
+import { summarizeArticle } from "@/ai/summarize";
 
 // Mock dependencies
 vi.mock("@/db/index");
