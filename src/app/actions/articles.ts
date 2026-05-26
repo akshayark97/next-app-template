@@ -2,13 +2,13 @@
 
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
+import { summarizeArticle } from "@/ai/summarize";
 import redis from "@/cache";
 import { authorizeUserToEditArticle } from "@/db/authz";
 import db from "@/db/index";
 import { articles } from "@/db/schema";
 import { ensureUserExists } from "@/db/sync-user";
 import { stackServerApp } from "@/stack/server";
-import { summarizeArticle } from "@/ai/summarize";
 
 export type CreateArticleInput = {
   title: string;
@@ -35,7 +35,7 @@ export async function createArticle(data: CreateArticleInput) {
   console.log("✨ createArticle called:", data);
 
   /** uncomment where you got openai api key from vercel */
-  const summary  = await summarizeArticle(data.title || "", data.content || "");
+  const summary = await summarizeArticle(data.title || "", data.content || "");
   const response = await db
     .insert(articles)
     .values({
