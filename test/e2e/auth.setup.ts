@@ -43,6 +43,22 @@ setup("authenticate", async ({ page }) => {
   // Note: These may need to be adjusted based on Stack's actual UI
   try {
     // Try to find and fill email field
+
+    // If the auth UI uses tabs, click the "Email & Password" tab to reveal the
+    // password input. Some implementations render the tab as a button with the
+    // visible text or as a button with a `value` attribute.
+    const emailPasswordTabByText = page.locator(
+      'button:has-text("Email & Password")',
+    );
+    const emailPasswordTabByValue = page.locator(
+      'button[value="Email & Password"]',
+    );
+    if ((await emailPasswordTabByText.count()) > 0) {
+      await emailPasswordTabByText.first().click();
+    } else if ((await emailPasswordTabByValue.count()) > 0) {
+      await emailPasswordTabByValue.first().click();
+    }
+
     const emailInput = page
       .locator('input[type="email"], input[name="email"]')
       .first();

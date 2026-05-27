@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import WikiArticleViewer from "@/components/wiki-article-viewer";
 import { authorizeUserToEditArticle } from "@/db/authz";
 import { getArticleById } from "@/lib/data/articles";
@@ -14,6 +14,16 @@ export default async function ViewArticlePage({
   params,
 }: ViewArticlePageProps) {
   const { id } = await params;
+
+  // If someone navigates to /wiki/new, redirect them to the editor create page.
+  // Also guard against non-numeric ids to avoid passing `NaN` into DB queries.
+  if (id === "new") {
+    redirect(`/wiki/edit/new`);
+  }
+
+  if (Number.isNaN(Number(id))) {
+    notFound();
+  }
 
   // Determine whether the currently-logged-in user can edit this article.
   // If there's no logged-in user, `stackServerApp.getUser()` will return nullish
