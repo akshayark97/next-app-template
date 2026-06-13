@@ -41,14 +41,14 @@ async function globalSetup() {
     const { neon } = await import("@neondatabase/serverless");
     const sql = neon(process.env.DATABASE_URL || "");
     console.log(
-      "🔁 Syncing articles sequence to MAX(id) to avoid PK collisions...",
+      "🔁 Syncing items sequence to MAX(id) to avoid PK collisions...",
     );
     await sql.query(
-      `SELECT setval(pg_get_serial_sequence('articles','id'), COALESCE((SELECT MAX(id) FROM articles), 1), true);`,
+      `SELECT setval(pg_get_serial_sequence('items','id'), COALESCE((SELECT MAX(id) FROM items), 1), true);`,
     );
     console.log("✅ Sequence sync complete");
   } catch (err) {
-    console.warn("⚠️ Failed to sync articles sequence:", err);
+    console.warn("⚠️ Failed to sync items sequence:", err);
   }
 
   // Store the server process ID for teardown

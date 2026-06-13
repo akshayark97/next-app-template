@@ -1,4 +1,7 @@
-// import { generateText } from "ai";
+import { anthropic } from "@ai-sdk/anthropic";
+import { createOpenAI } from "@ai-sdk/openai";
+import { generateText, type LanguageModel } from "ai";
+import { appConfig } from "@/../template.config";
 
 function isTestEnv() {
   return (
@@ -8,53 +11,37 @@ function isTestEnv() {
   );
 }
 
-// export async function summarizeArticle(
-//   title: string,
-//   article: string,
-// ): Promise<string> {
-//   if (isTestEnv()) {
-//     return "This is a test summary.";
-//   }
-//   if (!article || !article.trim()) {
-//     throw new Error("Article content is required to generate a summary.");
-//   }
-//   const prompt = `Summarize the following wiki article in 1-2 concise sentences. Focus on the main idea and the most important details a reader should remember. Do not add opinions or unrelated information. Your goal is inform users of what the gist of a wiki article is so they can decide if they want to read more or not.\n\n<title>\n${title}</title>\n\n<wiki_content>\n${article}</wiki_content>`;
-//   const { text } = await generateText({
-//     model: "openai/gpt-5-nano",
-//     system: "You are an assistant that writes concise factual summaries.",
-//     prompt,
-//   });
-//   return (text ?? "").trim();
-// }
+function getModel(): LanguageModel {
+  const { provider, model, ollamaBaseUrl } = appConfig.ai;
+  switch (provider) {
+    case "anthropic":
+      return anthropic(model);
+    case "openai":
+      return createOpenAI({})(model);
+    case "ollama":
+      // Ollama exposes an OpenAI-compatible API
+      return createOpenAI({ baseURL: ollamaBaseUrl, apiKey: "ollama" })(model);
+  }
+}
 
-// export default summarizeArticle;
-
-/** ################################################################################## */
-
-// comment below when you have actual llm api integration working, this is just a placeholder to avoid errors in the rest of the app until we have that set up
-/** Local Ollama gemma 3 integration */
-export async function summarizeArticle(
+/**
+ * Generates a 1-2 sentence AI summary for an item.
+ */
+export async function summarizeItem(
   title: string,
-  article: string,
+  content: string,
 ): Promise<string> {
-  if (isTestEnv()) {
-    return "This is a test summary.";
-  }
-  if (!article || !article.trim()) {
-    throw new Error("Article content is required to generate a summary.");
-  }
+  if (isTestEnv()) return "This is a test summary.";
+  if (!content?.trim()) throw new Error("Content is required to summarise.");
 
-  const prompt = `Summarize the following wiki article in 1-2 concise sentences. Focus on the main idea and the most important details a reader should remember. Do not add opinions or unrelated information. Your goal is inform users of what the gist of a wiki article is so they can decide if they want to read more or not.\n\n<title>\n${title}</title>\n\n<wiki_content>\n${article}</wiki_content>`;
-  const response = await fetch("http://localhost:11434/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "gemma3",
-      messages: [{ role: "user", content: prompt }],
-      stream: false, // important, otherwise response is streaming NDJSON
-    }),
+  const { text } = await generateText({
+    model: getModel(),
+    system: appConfig.ai.summarySystemPrompt,
+    prompt: appConfig.ai.summaryPrompt(title, content),
   });
 
-  const data = await response.json();
-  return data.message.content.trim();
+  return text.trim();
 }
+
+// ── Legacy alias kept for backwards compatibility during migration ──────────
+export { summarizeItem as summarizeArticle };

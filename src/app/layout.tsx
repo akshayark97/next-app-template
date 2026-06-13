@@ -5,6 +5,7 @@ import { stackClientApp } from "../stack/client";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { appConfig } from "@/../template.config";
 import NavBar from "@/components/nav/nav-bar";
 
 const geistSans = Geist({
@@ -18,8 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Wikimasters",
-  description: "Learn how to build and scale Next.js apps with Brian Holt",
+  title: appConfig.name,
+  description: appConfig.description,
 };
 
 export default function RootLayout({

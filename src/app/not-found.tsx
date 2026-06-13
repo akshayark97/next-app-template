@@ -32,7 +32,7 @@ export default function NotFound() {
           <Link href="/">
             <Button className="w-full" size="lg">
               <Home className="h-4 w-4 mr-2" />
-              Back to Wiki Home
+              Back to Home
             </Button>
           </Link>
         </CardContent>

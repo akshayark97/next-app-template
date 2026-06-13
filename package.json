@@ -1,8 +1,7 @@
 {
-  "name": "wikimasters",
+  "name": "next-app-template",
   "version": "0.1.0",
   "type": "module",
-  "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
     "dev": "next dev --turbopack",
@@ -28,6 +27,7 @@
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^2.0.33",
+    "@ai-sdk/openai": "^3.0.71",
     "@neondatabase/serverless": "^1.1.0",
     "@react-email/render": "^2.0.8",
     "@stackframe/stack": "^2.8.80",

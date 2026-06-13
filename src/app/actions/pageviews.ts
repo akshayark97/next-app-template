@@ -1,17 +1,23 @@
 "use server";
 
+import { appConfig } from "@/../template.config";
 import redis from "@/cache";
-import sendCelebrationEmail from "@/email/celebration-email";
+import sendMilestoneEmail from "@/email/milestone-email";
 
-const milestones = [10, 50, 100, 1000, 10000];
-const keyFor = (id: number | string) => `pageviews:articles:${id}`;
+const keyFor = (id: number | string) => `pageviews:items:${id}`;
 
-export async function incrementPageViews(articleId: number) {
-  const articleKey = keyFor(articleId);
-  const newVal = await redis.incr(articleKey);
+export async function incrementPageViews(itemId: number): Promise<number> {
+  if (!appConfig.features.pageViews) return 0;
 
-  if (milestones.includes(newVal)) {
-    sendCelebrationEmail(articleId, +newVal); // don't await so we don't block on sending the email, just send it
+  const newVal = await redis.incr(keyFor(itemId));
+
+  if (
+    (appConfig.email.milestones as readonly number[]).includes(newVal) &&
+    appConfig.features.emailAlerts
+  ) {
+    // Fire-and-forget — don't block the request
+    sendMilestoneEmail(itemId, +newVal);
   }
+
   return +newVal;
 }

@@ -7,8 +7,8 @@ This directory contains end-to-end tests for the Wikimasters application using P
 The E2E test suite covers:
 
 - **Authentication flows** (sign in, sign up, protected routes)
-- **Article CRUD operations** (create, read, update, delete)
-- **Authorization** (users can only edit their own articles)
+- **Item CRUD operations** (create, read, update, delete)
+- **Authorization** (users can only edit their own items)
 - **Form validation**
 - **Navigation flows**
 
@@ -23,7 +23,7 @@ Tests use Playwright's [authentication storage state](https://playwright.dev/doc
    - Saves authenticated state to `playwright/.auth/user.json`
 
 2. **Test Projects**:
-   - **chromium-authenticated**: Uses saved auth state for article tests
+   - **chromium-authenticated**: Uses saved auth state for item tests
    - **chromium-unauthenticated**: No auth state for testing auth flows
 
 ### Database Isolation with Neon Branches
@@ -143,15 +143,14 @@ Step through tests with the Playwright inspector.
 # Run only auth tests
 npx playwright test auth.spec.ts
 
-# Run only article tests
-npx playwright test articles.spec.ts
+npx playwright test items.spec.ts
 ```
 
 ### Run Specific Tests
 
 ```bash
 # Run tests matching a pattern
-npx playwright test -g "should create a new article"
+npx playwright test -g "should create a new item"
 ```
 
 ## Test Files
@@ -169,13 +168,13 @@ Tests for authentication flows:
 - Protected route enforcement
 - Public page access
 
-### `articles.spec.ts`
+### `items.spec.ts`
 
-Tests for article CRUD operations:
+Tests for item CRUD operations:
 
-- Creating articles with authentication
-- Updating own articles
-- Deleting articles
+- Creating items with authentication
+- Updating own items
+- Deleting items
 - Form validation
 - Authorization checks
 - Navigation between pages
@@ -204,8 +203,8 @@ If Neon branch creation fails:
 
 If tests are slow or timing out:
 
-1. **AI summarization**: Article creation uses Anthropic AI which can be slow
-   - Tests use 20s timeout for article operations
+1. **AI summarization**: Item creation uses Anthropic AI which can be slow
+   - Tests use 20s timeout for item operations
 2. **Network speed**: Slow network can affect Stack auth and Neon API calls
 3. **Development server**: Ensure `npm run dev` starts successfully
 
@@ -240,10 +239,10 @@ Add all required environment variables as secrets in your CI platform.
 ## Best Practices
 
 1. **Keep test user separate**: Use a dedicated test account, not your personal account
-2. **Clean data**: Tests create articles with timestamps to avoid conflicts
+2. **Clean data**: Tests create items with timestamps to avoid conflicts
 3. **Isolation**: Each test suite gets its own Neon branch
-4. **Unique titles**: Tests use `Date.now()` to ensure unique article titles
-5. **Timeouts**: Increased timeouts account for AI summarization (20s for article operations)
+4. **Unique titles**: Tests use `Date.now()` to ensure unique item titles
+5. **Timeouts**: Increased timeouts account for AI summarization (20s for item operations)
 
 ## Directory Structure
 
@@ -253,11 +252,11 @@ test/
 │   ├── README.md          # This file
 │   ├── auth.setup.ts      # Authentication setup
 │   ├── auth.spec.ts       # Authentication tests
-│   ├── articles.spec.ts   # Article CRUD tests
+│   ├── items.spec.ts   # Item CRUD tests
 │   ├── global-setup.ts    # Global setup (Neon branch creation)
 │   └── global-teardown.ts # Global teardown (Neon branch deletion)
 ├── unit/                  # Unit tests
-│   ├── articles.test.ts   # Article actions unit tests
+│   ├── items.test.ts   # Item actions unit tests
 │   └── example.test.ts    # Example unit tests
 ├── mocks/                 # Test mocks
 ├── utils/                 # Test utilities (Neon branch manager)

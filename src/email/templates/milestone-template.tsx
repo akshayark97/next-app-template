@@ -1,16 +1,13 @@
+import { appConfig } from "@/../template.config";
+
 type Props = {
   name?: string;
   pageviews: number;
-  articleTitle?: string;
-  articleUrl?: string;
+  itemTitle?: string;
+  itemUrl?: string;
 };
 
-const CelebrationTemplate = ({
-  name,
-  pageviews,
-  articleTitle,
-  articleUrl,
-}: Props) => {
+const MilestoneTemplate = ({ name, pageviews, itemTitle, itemUrl }: Props) => {
   return (
     <html lang="en">
       <body
@@ -34,7 +31,7 @@ const CelebrationTemplate = ({
             <td style={{ paddingBottom: 12 }}>
               <div style={{ textAlign: "left" }}>
                 <strong style={{ fontSize: 18, color: "#0f172a" }}>
-                  Wikimasters
+                  {appConfig.name}
                 </strong>
               </div>
             </td>
@@ -61,13 +58,13 @@ const CelebrationTemplate = ({
                 </h1>
 
                 <p style={{ margin: "0 0 16px 0", color: "#334155" }}>
-                  Your article{articleTitle ? ` "${articleTitle}"` : ""} just
-                  hit <strong>{pageviews}</strong> views — that's a milestone.
+                  Your item{itemTitle ? ` "${itemTitle}"` : ""} just hit{" "}
+                  <strong>{pageviews}</strong> views — that's a milestone.
                 </p>
 
-                {articleUrl ? (
+                {itemUrl ? (
                   <a
-                    href={articleUrl}
+                    href={itemUrl}
                     style={{
                       display: "inline-block",
                       textDecoration: "none",
@@ -78,13 +75,13 @@ const CelebrationTemplate = ({
                       fontWeight: 600,
                     }}
                   >
-                    View article
+                    View item
                   </a>
                 ) : null}
 
                 <p style={{ marginTop: 18, color: "#94a3b8", fontSize: 13 }}>
-                  Keep writing — you're helping other people learn. — The
-                  Wikimasters team
+                  Keep writing — you're helping other people learn. — The{" "}
+                  {appConfig.name} team
                 </p>
               </div>
             </td>
@@ -93,8 +90,8 @@ const CelebrationTemplate = ({
           <tr>
             <td style={{ paddingTop: 14 }}>
               <p style={{ margin: 0, color: "#94a3b8", fontSize: 12 }}>
-                You’re receiving this email because you authored content on
-                Wikimasters.
+                You’re receiving this email because you authored content on{" "}
+                {appConfig.name}.
               </p>
             </td>
           </tr>
@@ -104,4 +101,4 @@ const CelebrationTemplate = ({
   );
 };
 
-export default CelebrationTemplate;
+export default MilestoneTemplate;
