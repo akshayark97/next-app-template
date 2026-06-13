@@ -1,19 +1,19 @@
-import { WikiCard } from "@/components/ui/wiki-card";
+import { ItemCard } from "@/components/ui/item-card";
 
-import { getArticles } from "@/lib/data/articles";
+import { getItems } from "@/lib/data/items";
 
 export default async function Home() {
-  const articles = await getArticles();
+  const items = await getItems();
   return (
     <div>
       <main className="max-w-2xl mx-auto mt-10 flex flex-col gap-6">
-        {articles.map(({ title, id, createdAt, author, summary }) => (
-          <WikiCard
+        {items.map(({ title, id, createdAt, author, summary }) => (
+          <ItemCard
             title={title}
-            author={author ? author : "Unknown"}
+            author={author ?? "Unknown"}
             date={createdAt}
             summary={summary ?? ""}
-            href={`/wiki/${id}`}
+            href={`/items/${id}`}
             key={id}
           />
         ))}

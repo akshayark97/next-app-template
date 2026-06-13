@@ -1,6 +1,6 @@
-// Types for the wiki application API
+// Types for the template application API
 
-export interface Article {
+export interface Item {
   id: string;
   title: string;
   content: string;

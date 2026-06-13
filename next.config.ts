@@ -1,16 +1,16 @@
-import assert from "node:assert";
-import { dirname } from "node:path";
 import type { NextConfig } from "next";
 
-assert(process.env.BLOB_BASE_URL, "you must have defined BLOB_BASE_URL");
-
-/** @type {import('next').NextConfig} */
+/**
+ * Allow missing BLOB_BASE_URL during first-time setup — it's optional.
+ */
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [new URL(`${process.env.BLOB_BASE_URL}/**`)],
+    remotePatterns: process.env.BLOB_BASE_URL
+      ? [new URL(`${process.env.BLOB_BASE_URL}/**`)]
+      : [],
   },
   turbopack: {
-    root: dirname(__filename),
+    root: __dirname,
   },
 };
 

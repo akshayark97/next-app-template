@@ -79,10 +79,10 @@ setup("authenticate", async ({ page }) => {
     // Should redirect to home page or the page we came from
     await page.waitForURL(/^(?!.*handler).*$/, { timeout: 10000 });
 
-    // Verify we're logged in by checking for the user menu or "New Article" button
+    // Verify we're logged in by checking for the user menu or "New Item" button
     await expect(
       page
-        .locator("text=New Article")
+        .locator("text=New Item")
         .or(page.locator('[data-testid="user-menu"]')),
     ).toBeVisible({ timeout: 5000 });
 

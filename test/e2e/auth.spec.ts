@@ -14,14 +14,14 @@ test.describe("Authentication Flow (Unauthenticated)", () => {
     await expect(signUpButton).toBeVisible();
   });
 
-  test("should not show New Article button when not authenticated", async ({
+  test("should not show New Item button when not authenticated", async ({
     page,
   }) => {
     await page.goto("/");
 
-    // New Article button should not be visible without auth
-    const newArticleButton = page.locator("text=New Article");
-    await expect(newArticleButton).not.toBeVisible();
+    // New Item button should not be visible without auth
+    const newItemButton = page.locator("text=New Item");
+    await expect(newItemButton).not.toBeVisible();
   });
 
   test("should navigate to Stack auth when clicking sign in", async ({
@@ -50,9 +50,9 @@ test.describe("Authentication Flow (Unauthenticated)", () => {
     await expect(page).toHaveURL(/.*handler.*sign-up.*/);
   });
 
-  test("should protect article creation route", async ({ page }) => {
+  test("should protect item creation route", async ({ page }) => {
     // Try to access edit page without authentication
-    await page.goto("/wiki/edit/new");
+    await page.goto("/items/edit/new");
 
     // Should redirect to auth handler
     await page.waitForURL(/.*handler.*/, { timeout: 5000 });
@@ -61,9 +61,9 @@ test.describe("Authentication Flow (Unauthenticated)", () => {
     expect(url).toMatch(/handler/);
   });
 
-  test("should protect article edit routes", async ({ page }) => {
+  test("should protect item edit routes", async ({ page }) => {
     // Try to access an edit page without authentication
-    await page.goto("/wiki/edit/1");
+    await page.goto("/items/edit/1");
 
     // Should redirect to auth handler
     await page.waitForURL(/.*handler.*/, { timeout: 5000 });
@@ -72,7 +72,7 @@ test.describe("Authentication Flow (Unauthenticated)", () => {
     expect(url).toMatch(/handler/);
   });
 
-  test("should allow viewing articles without authentication", async ({
+  test("should allow viewing items without authentication", async ({
     page,
   }) => {
     await page.goto("/");
@@ -80,8 +80,8 @@ test.describe("Authentication Flow (Unauthenticated)", () => {
     // Home page should be accessible
     await expect(page).toHaveURL("/");
 
-    // Should see the Wikimasters title link (not <title>)
-    const titleLink = page.getByRole("link", { name: "Wikimasters" });
+    // Should see the template title link (not <title>)
+    const titleLink = page.getByRole("link", { name: "MyApp" });
     await expect(titleLink).toBeVisible();
 
     // Should still see sign in/up buttons
@@ -89,24 +89,24 @@ test.describe("Authentication Flow (Unauthenticated)", () => {
     await expect(signInButton).toBeVisible();
   });
 
-  test("should allow viewing individual articles without authentication", async ({
+  test("should allow viewing individual items without authentication", async ({
     page,
   }) => {
     await page.goto("/");
 
     // Try to find and click on an article if it exists
-    const articleCard = page.locator('[data-testid="article-card"]').first();
+    const articleCard = page.locator('[data-testid="item-card"]').first();
     const hasArticles = await articleCard.isVisible().catch(() => false);
 
     if (hasArticles) {
       await articleCard.click();
 
-      // Should be able to view the article
-      await expect(page).toHaveURL(/\/wiki\/\d+/);
+      // Should be able to view the item
+      await expect(page).toHaveURL(/\/items\/\d+/);
 
-      // Should still not see New Article button
-      const newArticleButton = page.locator("text=New Article");
-      await expect(newArticleButton).not.toBeVisible();
+      // Should still not see New Item button
+      const newItemButton = page.locator("text=New Item");
+      await expect(newItemButton).not.toBeVisible();
     }
   });
 });

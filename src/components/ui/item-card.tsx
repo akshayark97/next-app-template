@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-interface WikiCardProps {
+interface ItemCardProps {
   title: string;
   author: string;
   date: string;
@@ -16,13 +16,13 @@ interface WikiCardProps {
   href: string;
 }
 
-export function WikiCard({
+export function ItemCard({
   title,
   author,
   date,
   summary,
   href,
-}: WikiCardProps) {
+}: ItemCardProps) {
   return (
     <Card>
       <CardHeader className="pb-2">
@@ -41,7 +41,7 @@ export function WikiCard({
           href={href}
           className="text-blue-600 hover:underline text-sm font-medium w-fit"
         >
-          Read article &rarr;
+          Read item &rarr;
         </Link>
       </CardFooter>
     </Card>

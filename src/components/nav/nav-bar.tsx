@@ -1,5 +1,6 @@
 import { UserButton } from "@stackframe/stack";
 import Link from "next/link";
+import { appConfig } from "@/../template.config";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -19,24 +20,33 @@ export default async function NavBar() {
             href="/"
             className="font-bold text-xl tracking-tight text-gray-900"
           >
-            Wikimasters
+            {appConfig.name}
           </Link>
         </div>
         <NavigationMenu>
           <NavigationMenuList className="flex items-center gap-2">
             {user ? (
               <>
-                <NavigationMenuItem>
-                  <Button asChild variant="outline">
-                    <Link href="/wiki/edit/new">New Article</Link>
-                  </Button>
-                </NavigationMenuItem>
+                {appConfig.nav.authenticatedLinks.map((link) => (
+                  <NavigationMenuItem key={link.href}>
+                    <Button asChild variant="outline">
+                      <Link href={link.href}>{link.label}</Link>
+                    </Button>
+                  </NavigationMenuItem>
+                ))}
                 <NavigationMenuItem>
                   <UserButton />
                 </NavigationMenuItem>
               </>
             ) : (
               <>
+                {appConfig.nav.publicLinks.map((link) => (
+                  <NavigationMenuItem key={link.href}>
+                    <Button asChild variant="outline">
+                      <Link href={link.href}>{link.label}</Link>
+                    </Button>
+                  </NavigationMenuItem>
+                ))}
                 <NavigationMenuItem>
                   <Button asChild variant="outline">
                     <Link href="/handler/sign-in">Sign In</Link>

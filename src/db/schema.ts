@@ -1,6 +1,13 @@
 import { boolean, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
-export const articles = pgTable("articles", {
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ * TEMPLATE NOTE:
+ * This is the main content table. Rename "items" to your domain noun
+ * (e.g. "posts", "products", "tickets") and run `npm run db:generate`.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+export const items = pgTable("items", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
   slug: text("slug").notNull().unique(),
@@ -15,16 +22,15 @@ export const articles = pgTable("articles", {
   updatedAt: timestamp("updated_at", { mode: "string" }).defaultNow().notNull(),
 });
 
-const schema = { articles };
-export default schema;
-
-export type Article = typeof articles.$inferSelect;
-export type NewArticle = typeof articles.$inferInsert;
-
-// add this
 export const usersSync = pgTable("usersSync", {
-  id: text("id").primaryKey(), // Stack Auth user ID
+  id: text("id").primaryKey(),
   name: text("name"),
   email: text("email"),
 });
+
+const schema = { items, usersSync };
+export default schema;
+
+export type Item = typeof items.$inferSelect;
+export type NewItem = typeof items.$inferInsert;
 export type User = typeof usersSync.$inferSelect;
